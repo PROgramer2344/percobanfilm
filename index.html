@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sayap Kecil Garuda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay">
+    <h1 class="title">SAYAP KECIL<br><span>GARUDA</span></h1>
+    <p class="desc">
+      Film inspiratif tentang nilai Pancasila, persahabatan,
+      dan semangat nasionalisme.
+    </p>
+    <button class="play-btn" onclick="openVideo()">▶ Tonton Film</button>
+  </div>
+</section>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <span class="close" onclick="closeVideo()">✕</span>
+  <video controls>
+    <source src="movie.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- CREDIT -->
+<section class="credits">
+  <h2>Credit Film</h2>
+  <p><strong>Sutradara:</strong> Nama Sutradara</p>
+  <p><strong>Pemeran:</strong> Nama Pemeran</p>
+  <p><strong>Editor:</strong> Nama Editor</p>
+  <p><strong>Produksi:</strong> Sekolah / Komunitas</p>
+</section>
+
+<!-- RATING & KOMENTAR -->
+<section class="feedback">
+  <h2>Penilaian & Komentar</h2>
+  <p class="subtext">Beri bintang dan saran untuk film ini</p>
+
+  <!-- RATING -->
+  <div class="rating-box">
+    <span class="star" data-value="1">★</span>
+    <span class="star" data-value="2">★</span>
+    <span class="star" data-value="3">★</span>
+    <span class="star" data-value="4">★</span>
+    <span class="star" data-value="5">★</span>
+  </div>
+  <p id="ratingText">Belum ada penilaian</p>
+
+  <!-- KOMENTAR -->
+  <div class="comment-box">
+    <input type="text" id="name" placeholder="Nama (opsional)">
+    <textarea id="comment" placeholder="Tulis komentar atau saran..."></textarea>
+    <button onclick="submitComment()">Kirim Komentar</button>
+  </div>
+
+  <div class="comment-list" id="commentList"></div>
+</section>
+
+<footer>
+  © 2026 Film Showcase | by pande.cgt
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
