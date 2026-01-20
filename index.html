@@ -1,71 +1,163 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <title>Sayap Kecil Garuda</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film Portfolio</title>
+
+<!-- ===== MICROSOFT CLARITY ===== -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "v4hs4sy04z");
+</script>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#0f0f0f;
+  color:#fff;
+}
+
+/* ===== HERO POSTER ===== */
+.hero{
+  height:100vh;
+  background:url("POSTER.jpg") center/cover no-repeat;
+  display:flex;
+  align-items:flex-end;
+  padding:40px;
+}
+
+.hero h1{
+  font-size:40px;
+  background:rgba(0,0,0,.6);
+  padding:15px 25px;
+  border-radius:12px;
+}
+
+/* ===== CONTENT ===== */
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+/* ===== VIDEO ===== */
+video{
+  width:100%;
+  border-radius:14px;
+  margin-bottom:30px;
+}
+
+/* ===== RATING ===== */
+.rating{
+  display:flex;
+  flex-direction:row-reverse;
+  justify-content:center;
+  gap:8px;
+}
+.rating input{display:none;}
+.rating label{
+  font-size:35px;
+  cursor:pointer;
+  color:#444;
+}
+.rating input:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label{
+  color:gold;
+}
+
+/* ===== COMMENTS ===== */
+.comments{
+  margin-top:40px;
+}
+.comments textarea,
+.comments input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+}
+.comments button{
+  background:#ff3c3c;
+  color:#fff;
+  border:none;
+  padding:12px 25px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.comment-list{
+  margin-top:20px;
+}
+.comment{
+  background:#1a1a1a;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.comment strong{
+  color:#ff3c3c;
+}
+</style>
 </head>
+
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-overlay">
-    <h1 class="title">SAYAP KECIL<br><span>GARUDA</span></h1>
-    <p class="desc">
-      Film inspiratif tentang nilai Pancasila, persahabatan,
-      dan semangat nasionalisme.
-    </p>
-    <button class="play-btn" onclick="openVideo()">▶ Tonton Film</button>
-  </div>
-</section>
-
-<!-- VIDEO MODAL -->
-<div class="video-modal" id="videoModal">
-  <span class="close" onclick="closeVideo()">✕</span>
-  <video controls>
-    <source src="movie.mp4" type="video/mp4">
-  </video>
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <h1>Judul Film Kamu</h1>
 </div>
 
-<!-- CREDIT -->
-<section class="credits">
-  <h2>Credit Film</h2>
-  <p><strong>Sutradara:</strong> Nama Sutradara</p>
-  <p><strong>Pemeran:</strong> Nama Pemeran</p>
-  <p><strong>Editor:</strong> Nama Editor</p>
-  <p><strong>Produksi:</strong> Sekolah / Komunitas</p>
-</section>
+<div class="container">
 
-<!-- RATING & KOMENTAR -->
-<section class="feedback">
-  <h2>Penilaian & Komentar</h2>
-  <p class="subtext">Beri bintang dan saran untuk film ini</p>
+<!-- ===== VIDEO ===== -->
+<video controls>
+  <source src="video.mp4" type="video/mp4">
+  Browser kamu tidak mendukung video.
+</video>
 
-  <!-- RATING -->
-  <div class="rating-box">
-    <span class="star" data-value="1">★</span>
-    <span class="star" data-value="2">★</span>
-    <span class="star" data-value="3">★</span>
-    <span class="star" data-value="4">★</span>
-    <span class="star" data-value="5">★</span>
-  </div>
-  <p id="ratingText">Belum ada penilaian</p>
+<!-- ===== RATING ===== -->
+<h2 align="center">Beri Rating 🎬</h2>
+<div class="rating">
+  <input type="radio" id="star5" name="rate"><label for="star5">★</label>
+  <input type="radio" id="star4" name="rate"><label for="star4">★</label>
+  <input type="radio" id="star3" name="rate"><label for="star3">★</label>
+  <input type="radio" id="star2" name="rate"><label for="star2">★</label>
+  <input type="radio" id="star1" name="rate"><label for="star1">★</label>
+</div>
 
-  <!-- KOMENTAR -->
-  <div class="comment-box">
-    <input type="text" id="name" placeholder="Nama (opsional)">
-    <textarea id="comment" placeholder="Tulis komentar atau saran..."></textarea>
-    <button onclick="submitComment()">Kirim Komentar</button>
-  </div>
+<!-- ===== COMMENTS ===== -->
+<div class="comments">
+  <h2>Komentar & Saran 💬</h2>
+  <input type="text" id="name" placeholder="Nama kamu">
+  <textarea id="message" rows="4" placeholder="Tulis komentar..."></textarea>
+  <button onclick="addComment()">Kirim</button>
 
   <div class="comment-list" id="commentList"></div>
-</section>
+</div>
 
-<footer>
-  © 2026 Film Showcase | by pande.cgt
-</footer>
+</div>
 
-<script src="script.js"></script>
+<script>
+function addComment(){
+  const name=document.getElementById("name").value;
+  const msg=document.getElementById("message").value;
+  if(!name||!msg) return alert("Isi nama dan komentar!");
+
+  const div=document.createElement("div");
+  div.className="comment";
+  div.innerHTML=`<strong>${name}</strong><br>${msg}`;
+  document.getElementById("commentList").prepend(div);
+
+  document.getElementById("name").value="";
+  document.getElementById("message").value="";
+}
+</script>
+
 </body>
 </html>
